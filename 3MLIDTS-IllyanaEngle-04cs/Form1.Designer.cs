@@ -57,6 +57,7 @@
             this.lblNombre.Size = new System.Drawing.Size(95, 27);
             this.lblNombre.TabIndex = 0;
             this.lblNombre.Text = "Nombre";
+            this.lblNombre.Click += new System.EventHandler(this.lblNombre_Click);
             // 
             // txtNombre
             // 
@@ -65,6 +66,7 @@
             this.txtNombre.Name = "txtNombre";
             this.txtNombre.Size = new System.Drawing.Size(234, 33);
             this.txtNombre.TabIndex = 1;
+            this.txtNombre.TextChanged += new System.EventHandler(this.txtNombre_TextChanged);
             // 
             // txtApellidos
             // 
@@ -73,6 +75,7 @@
             this.txtApellidos.Name = "txtApellidos";
             this.txtApellidos.Size = new System.Drawing.Size(234, 33);
             this.txtApellidos.TabIndex = 3;
+            this.txtApellidos.TextChanged += new System.EventHandler(this.txtApellidos_TextChanged);
             // 
             // lblApellidos
             // 
@@ -85,6 +88,7 @@
             this.lblApellidos.Size = new System.Drawing.Size(106, 27);
             this.lblApellidos.TabIndex = 2;
             this.lblApellidos.Text = "Apellidos";
+            this.lblApellidos.Click += new System.EventHandler(this.lblApellidos_Click);
             // 
             // txtTelefono
             // 
@@ -93,6 +97,7 @@
             this.txtTelefono.Name = "txtTelefono";
             this.txtTelefono.Size = new System.Drawing.Size(234, 33);
             this.txtTelefono.TabIndex = 5;
+            this.txtTelefono.TextChanged += new System.EventHandler(this.txtTelefono_TextChanged);
             // 
             // lblTelefono
             // 
@@ -105,6 +110,7 @@
             this.lblTelefono.Size = new System.Drawing.Size(102, 27);
             this.lblTelefono.TabIndex = 4;
             this.lblTelefono.Text = "Telefono";
+            this.lblTelefono.Click += new System.EventHandler(this.lblTelefono_Click);
             // 
             // txtEdad
             // 
@@ -113,6 +119,7 @@
             this.txtEdad.Name = "txtEdad";
             this.txtEdad.Size = new System.Drawing.Size(234, 33);
             this.txtEdad.TabIndex = 7;
+            this.txtEdad.TextChanged += new System.EventHandler(this.txtEdad_TextChanged);
             // 
             // lblEdad
             // 
@@ -125,6 +132,7 @@
             this.lblEdad.Size = new System.Drawing.Size(61, 27);
             this.lblEdad.TabIndex = 6;
             this.lblEdad.Text = "Edad";
+            this.lblEdad.Click += new System.EventHandler(this.lblEdad_Click);
             // 
             // txtEstatura
             // 
@@ -133,6 +141,7 @@
             this.txtEstatura.Name = "txtEstatura";
             this.txtEstatura.Size = new System.Drawing.Size(234, 33);
             this.txtEstatura.TabIndex = 9;
+            this.txtEstatura.TextChanged += new System.EventHandler(this.txtEstatura_TextChanged);
             // 
             // lblEstatura
             // 
@@ -145,6 +154,7 @@
             this.lblEstatura.Size = new System.Drawing.Size(94, 27);
             this.lblEstatura.TabIndex = 8;
             this.lblEstatura.Text = "Estatura";
+            this.lblEstatura.Click += new System.EventHandler(this.lblEstatura_Click);
             // 
             // btnGuardar
             // 
@@ -184,6 +194,7 @@
             this.gbGenero.TabIndex = 12;
             this.gbGenero.TabStop = false;
             this.gbGenero.Text = "Genero";
+            this.gbGenero.Enter += new System.EventHandler(this.gbGenero_Enter);
             // 
             // rbFeminino
             // 

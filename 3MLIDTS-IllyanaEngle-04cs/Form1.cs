@@ -4,10 +4,12 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.IO; //libreria para manejar archivos
+using System.Text.RegularExpressions;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Xml.Linq;
 
 namespace _3MLIDTS_IllyanaEngle_04cs
 {
@@ -16,8 +18,89 @@ namespace _3MLIDTS_IllyanaEngle_04cs
         public Form1()
         {
             InitializeComponent();
-        }
 
+            //agregar controladores de eventos TextChanged a los campos
+            txtEdad.TextChanged += ValidarEdad;
+            txtEstatura.TextChanged += ValidarEstatura;
+            txtTelefono.Leave += ValidarTelefono;
+            txtNombre.TextChanged += ValidarNombre;
+            txtApellidos.TextChanged += ValidarApellidos;
+        }
+        private void ValidarNombre(object sender, EventArgs e) {
+            TextBox textBox = (TextBox)sender;
+            if(!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Por favor ingrese valores validos para el nombre","Error Nombre",MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private bool EsTextoValido(string texto)
+        {
+            return Regex.IsMatch(texto, @"^[a-zA-Z\s]+$");
+        }
+        private void ValidarApellidos(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsTextoValido(textBox.Text))
+            {
+                MessageBox.Show("Por favor ingrese valores validos para los apellidos", "Error Apellido", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+
+        }
+        private bool EsEstaturaValida(string valor)
+        {
+            decimal resultado;
+            return decimal.TryParse(valor, out resultado);
+        }
+        private bool EsEdadValdia(string valor)
+        {
+            int resultado;
+            return int.TryParse(valor, out resultado);
+        }
+        private bool EsEnteroValido10Digitos(string valor)
+        {
+            //long resultado;
+            // return long.TryParse(valor, out resultado) && valor.Lenght == 10;
+            return valor.Length == 10 && valor.All(char.IsDigit) && long.TryParse(valor,out _);
+            //string formato = @"^d{10$";
+            //return Regex.IsMatch(valor, formato);
+        }
+        private void ValidarTelefono (object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            string input = textBox.Text;
+            if (textBox.Text.Length == 10 && EsEnteroValido10Digitos(textBox.Text))
+            {
+                textBox.BackColor = Color.Green;
+            }
+            else
+            {
+                textBox.BackColor = Color.Red;
+                MessageBox.Show("Por favor ingrese valores validos para los apellidos", "Error Apellido", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                
+            }
+            
+        }
+        private void ValidarEstatura(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsEstaturaValida(textBox.Text))
+            {
+                MessageBox.Show("Por favor ingrese valores validos para la estatura", "Error Estatura", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+        private void ValidarEdad(object sender, EventArgs e)
+        {
+            TextBox textBox = (TextBox)sender;
+            if (!EsEdadValdia(textBox.Text))
+            {
+                MessageBox.Show("Por favor ingrese valores validos para la edad", "Error Edad", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                textBox.Clear();
+            }
+        }
+       
         private void btnBorrar_Click(object sender, EventArgs e)
         {
             txtNombre.Clear();
@@ -74,5 +157,60 @@ namespace _3MLIDTS_IllyanaEngle_04cs
                 MessageBox.Show("Ingrese valores a los textBox", "Error", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
             }
         }
- }
+
+        private void gbGenero_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtEstatura_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEstatura_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtEdad_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblEdad_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTelefono_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTelefono_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtApellidos_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblApellidos_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtNombre_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblNombre_Click(object sender, EventArgs e)
+        {
+
+        }
+    }
 }
