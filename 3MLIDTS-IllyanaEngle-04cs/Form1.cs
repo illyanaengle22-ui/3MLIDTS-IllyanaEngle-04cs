@@ -77,7 +77,7 @@ namespace _3MLIDTS_IllyanaEngle_04cs
             else
             {
                 textBox.BackColor = Color.Red;
-                MessageBox.Show("Por favor ingrese valores validos para los apellidos", "Error Apellido", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Por favor ingrese valores validos para el telefono", "Error telefono ", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 
             }
             
