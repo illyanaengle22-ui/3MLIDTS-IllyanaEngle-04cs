@@ -4,17 +4,19 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.IO; //libreria para manejar archivos
-using System.Text.RegularExpressions;
+using System.Text.RegularExpressions; //comaprar formatos de texto
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Xml.Linq;
+using MySql.Data.MySqlClient;   //conexion bd
 
 namespace _3MLIDTS_IllyanaEngle_04cs
 {
     public partial class Form1 : Form
     {
+        string conexionSQL = "Server=localhost;Database=formulario3m;Port=3307;Uid=root;Pwd=";
         public Form1()
         {
             InitializeComponent();
@@ -25,6 +27,31 @@ namespace _3MLIDTS_IllyanaEngle_04cs
             txtTelefono.Leave += ValidarTelefono;
             txtNombre.TextChanged += ValidarNombre;
             txtApellidos.TextChanged += ValidarApellidos;
+        }
+        private void InsertarRegistro(string nombre, string apellidos, int edad, decimal estatura, string telefono, string genero)
+        {
+            using (MySqlConnection conection = new MySqlConnection(conexionSQL))
+            {
+                conection.Open();
+
+                string insertQuery = "INSERT INTO registro_usuarios (Nombre, Apellidos, Edad, Estatura, " +
+                    "Telefono, Genero) VALUES (@Nombre, @Apellidos, @Edad, @Estatura, " +
+                    "@Telefono, @Genero)";
+
+                using (MySqlCommand command = new MySqlCommand(insertQuery, conection))
+                {
+                    command.Parameters.AddWithValue("@Nombre", nombre);
+                    command.Parameters.AddWithValue("@Apellidos", apellidos);
+                    command.Parameters.AddWithValue("@Edad", edad);
+                    command.Parameters.AddWithValue("@Estatura", estatura);
+                    command.Parameters.AddWithValue("@Telefono", telefono);
+                    command.Parameters.AddWithValue("@Genero", genero);
+
+                    command.ExecuteNonQuery();
+
+                }
+                conection.Close();
+            }
         }
         private void ValidarNombre(object sender, EventArgs e) {
             TextBox textBox = (TextBox)sender;
@@ -146,8 +173,18 @@ namespace _3MLIDTS_IllyanaEngle_04cs
                     {
                         //Si el archivo existe añadir un espacio en blanco
                         writer.WriteLine();
+                        //programacion de funcionalidad de insert SQL
+                        InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
+                        MessageBox.Show("Datos Ingresados correctamente");
                     }
                     writer.WriteLine(datos);
+                    /*else
+                    {
+                        writer.WriteLine(datos);
+                        //programacion de funcionalidad de insert SQL
+                        InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
+                        MessageBox.Show("Datos ingresados correctamente");
+                    }*/
                 }
                 MessageBox.Show(datos, "Informacion de Registro",MessageBoxButtons.OK, MessageBoxIcon.Information);
 
