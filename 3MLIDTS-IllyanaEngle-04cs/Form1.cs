@@ -34,7 +34,7 @@ namespace _3MLIDTS_IllyanaEngle_04cs
             {
                 conection.Open();
 
-                string insertQuery = "INSERT INTO registro_usuarios (Nombre, Apellidos, Edad, Estatura, " +
+                string insertQuery = "INSERT INTO registros_usuario (Nombre, Apellidos, Edad, Estatura, " +
                     "Telefono, Genero) VALUES (@Nombre, @Apellidos, @Edad, @Estatura, " +
                     "@Telefono, @Genero)";
 
@@ -166,27 +166,37 @@ namespace _3MLIDTS_IllyanaEngle_04cs
                 //string ruta = "D:\\Users\\Neko\\Documents\\Programacion_Avanzada\\3MDatosAgosto2025.txt";
                 string ruta = @"D:\Users\Neko\Documents\Programacion_Avanzada\3MDatosAgosto2025.txt";
                 bool archivoExiste = File.Exists(ruta);
-
-                using(StreamWriter writer = new StreamWriter(ruta, true))
+                if (archivoExiste == false)
                 {
-                    if (archivoExiste)
-                    {
-                        //Si el archivo existe añadir un espacio en blanco
-                        writer.WriteLine();
-                        //programacion de funcionalidad de insert SQL
-                        InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
-                        MessageBox.Show("Datos Ingresados correctamente");
-                    }
-                    writer.WriteLine(datos);
-                    /*else
-                    {
-                        writer.WriteLine(datos);
-                        //programacion de funcionalidad de insert SQL
-                        InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
-                        MessageBox.Show("Datos ingresados correctamente");
-                    }*/
+                    File.WriteAllText(ruta,datos);
+                    InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
                 }
-                MessageBox.Show(datos, "Informacion de Registro",MessageBoxButtons.OK, MessageBoxIcon.Information);
+               else
+                {
+                    //verificar si el archivo ya existe
+                    using (StreamWriter writer = new StreamWriter(ruta, true))
+                    {
+                        if (archivoExiste)
+                        {
+                            //Si el archivo existe añadir un espacio en blanco
+                            writer.WriteLine();
+                            //programacion de funcionalidad de insert SQL
+                           /* InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
+                            MessageBox.Show("Datos Ingresados correctamente");*/
+                        }
+                        writer.WriteLine(datos);
+                        InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
+                        MessageBox.Show("Datos Insertados en la Base da Datos \n\n" +datos, "Informacion BD", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        /*else
+                        {
+                            writer.WriteLine(datos);
+                            //programacion de funcionalidad de insert SQL
+                            InsertarRegistro(Nombre, Apellidos, int.Parse(Edad), decimal.Parse(Estatura), Telefono, genero);
+                            MessageBox.Show("Datos ingresados correctamente");
+                        }*/
+                    } 
+                }
+                //MessageBox.Show(datos, "Informacion de Registro",MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
             else
